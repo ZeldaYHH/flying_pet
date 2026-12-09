@@ -1,0 +1,1679 @@
+{
+  "spec_schema_version": 1,
+  "mujoco_version": "4.1.0",
+  "numpy_version": "2.5.5",
+  "frames_and_allocation": {
+    "inertia_body_kg_m2": [
+      [
+        0.012099211574074172,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.01809921157407422,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.02911747314814839
+      ]
+    ],
+    "wrench_per_unit_thrust": [
+      [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      [
+        0.35,
+        -0.35,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.35,
+        -0.35
+      ],
+      [
+        0.015,
+        0.015,
+        -0.015,
+        -0.015
+      ]
+    ],
+    "candidate_hover_wrench": [
+      11.3796,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "previous_sent_command": [
+      0.4,
+      0.5,
+      0.6,
+      0.7
+    ],
+    "candidate_motor_commands": {
+      "nominal": [
+        0.7543076295517631,
+        0.7543076295517632,
+        0.7543076295517632,
+        0.7543076295517632
+      ],
+      "collective_plus": [
+        0.8089048151667783,
+        0.8089048151667785,
+        0.8089048151667784,
+        0.8089048151667784
+      ],
+      "roll_plus": [
+        0.8600430221797046,
+        0.6310990413556338,
+        0.7543076295517632,
+        0.7543076295517631
+      ],
+      "roll_minus": [
+        0.6310990413556339,
+        0.8600430221797046,
+        0.7543076295517632,
+        0.7543076295517631
+      ],
+      "pitch_plus": [
+        0.7543076295517631,
+        0.7543076295517632,
+        0.8600430221797046,
+        0.6310990413556339
+      ],
+      "pitch_minus": [
+        0.754307629551763,
+        0.7543076295517631,
+        0.6310990413556337,
+        0.8600430221797045
+      ],
+      "hold_previous_sent": [
+        0.4,
+        0.5,
+        0.6,
+        0.7
+      ]
+    }
+  },
+  "hover_and_clock": {
+    "initial": {
+      "scenario_id": "nominal_hover",
+      "release_time_s": 0.0,
+      "position_world_m": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "orientation_body_to_world_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity_world_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angular_velocity_body_rad_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "specific_force_body_m_s2": [
+        0.0,
+        0.0,
+        9.81
+      ],
+      "rotor_speed_normalized": [
+        0.7543076295517632,
+        0.7543076295517632,
+        0.7543076295517632,
+        0.7543076295517632
+      ],
+      "last_sent_motor_command": [
+        0.7543076295517632,
+        0.7543076295517632,
+        0.7543076295517632,
+        0.7543076295517632
+      ],
+      "last_applied_motor_command": [
+        0.7543076295517632,
+        0.7543076295517632,
+        0.7543076295517632,
+        0.7543076295517632
+      ],
+      "command_queue_oldest_first": [],
+      "actuator_parameters": {
+        "rise_time_s": 0.05,
+        "fall_time_s": 0.05,
+        "max_thrust_per_rotor_N": [
+          5.0,
+          5.0,
+          5.0,
+          5.0
+        ],
+        "delay_ticks": 0
+      }
+    },
+    "duration_s": 2,
+    "confirmed_at_s": 0.5,
+    "max_position_error_m": 0.0,
+    "max_speed_m_s": 3.0626842058624367e-15,
+    "max_tilt_deg": 0.0,
+    "max_body_rate_rad_s": 0.0,
+    "final": {
+      "time_s": 2.0000000000000013,
+      "position_world_m": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "orientation_body_to_world_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity_world_m_s": [
+        0.0,
+        0.0,
+        -3.0626842058624367e-15
+      ],
+      "angular_velocity_body_rad_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "specific_force_body_m_s2": [
+        0.0,
+        0.0,
+        9.809999999999999
+      ],
+      "rotor_speed_normalized": [
+        0.7543076295517632,
+        0.7543076295517632,
+        0.7543076295517632,
+        0.7543076295517632
+      ],
+      "last_sent_motor_command": [
+        0.7543076295517632,
+        0.7543076295517632,
+        0.7543076295517632,
+        0.7543076295517632
+      ],
+      "last_applied_motor_command": [
+        0.7543076295517632,
+        0.7543076295517632,
+        0.7543076295517632,
+        0.7543076295517632
+      ],
+      "command_queue_oldest_first": [],
+      "last_substep_mean_thrust_N": [
+        2.8449,
+        2.8449,
+        2.8449,
+        2.8449
+      ],
+      "min_airframe_clearance_m": 0.96,
+      "physical_status": "running"
+    }
+  },
+  "rotor_steps": {
+    "steps": {
+      "rise": {
+        "initial": {
+          "scenario_id": "rise",
+          "release_time_s": 0.0,
+          "position_world_m": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "orientation_body_to_world_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "velocity_world_m_s": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "angular_velocity_body_rad_s": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "specific_force_body_m_s2": [
+            0.0,
+            0.0,
+            7.529913793103449
+          ],
+          "rotor_speed_normalized": [
+            0.2,
+            0.7543076295517632,
+            0.7543076295517632,
+            0.7543076295517632
+          ],
+          "last_sent_motor_command": [
+            0.7543076295517632,
+            0.7543076295517632,
+            0.7543076295517632,
+            0.7543076295517632
+          ],
+          "last_applied_motor_command": [
+            0.7543076295517632,
+            0.7543076295517632,
+            0.7543076295517632,
+            0.7543076295517632
+          ],
+          "command_queue_oldest_first": [],
+          "actuator_parameters": {
+            "rise_time_s": 0.05,
+            "fall_time_s": 0.05,
+            "max_thrust_per_rotor_N": [
+              5.0,
+              5.0,
+              5.0,
+              5.0
+            ],
+            "delay_ticks": 0
+          }
+        },
+        "constant_command": [
+          0.8,
+          0.7543076295517632,
+          0.7543076295517632,
+          0.7543076295517632
+        ],
+        "readings": [
+          {
+            "time_s": 0.01,
+            "front_speed_normalized": 0.308761548153211,
+            "front_endpoint_thrust_N": 0.47666846808983815,
+            "front_last_substep_mean_thrust_N": 0.4465879917686247
+          },
+          {
+            "time_s": 0.05,
+            "front_speed_normalized": 0.5792723352971348,
+            "front_endpoint_thrust_N": 1.6777821922029812,
+            "front_last_substep_mean_thrust_N": 1.65199939866873
+          },
+          {
+            "time_s": 0.1,
+            "front_speed_normalized": 0.7187988300580324,
+            "front_endpoint_thrust_N": 2.5833587904639805,
+            "front_last_substep_mean_thrust_N": 2.5715462346199365
+          }
+        ]
+      },
+      "fall": {
+        "initial": {
+          "scenario_id": "fall",
+          "release_time_s": 0.0,
+          "position_world_m": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "orientation_body_to_world_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "velocity_world_m_s": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "angular_velocity_body_rad_s": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "specific_force_body_m_s2": [
+            0.0,
+            0.0,
+            10.116120689655173
+          ],
+          "rotor_speed_normalized": [
+            0.8,
+            0.7543076295517632,
+            0.7543076295517632,
+            0.7543076295517632
+          ],
+          "last_sent_motor_command": [
+            0.7543076295517632,
+            0.7543076295517632,
+            0.7543076295517632,
+            0.7543076295517632
+          ],
+          "last_applied_motor_command": [
+            0.7543076295517632,
+            0.7543076295517632,
+            0.7543076295517632,
+            0.7543076295517632
+          ],
+          "command_queue_oldest_first": [],
+          "actuator_parameters": {
+            "rise_time_s": 0.05,
+            "fall_time_s": 0.05,
+            "max_thrust_per_rotor_N": [
+              5.0,
+              5.0,
+              5.0,
+              5.0
+            ],
+            "delay_ticks": 0
+          }
+        },
+        "constant_command": [
+          0.2,
+          0.7543076295517632,
+          0.7543076295517632,
+          0.7543076295517632
+        ],
+        "readings": [
+          {
+            "time_s": 0.01,
+            "front_speed_normalized": 0.6912384518467893,
+            "front_endpoint_thrust_N": 2.3890529865577306,
+            "front_last_substep_mean_thrust_N": 2.458543375003047
+          },
+          {
+            "time_s": 0.05,
+            "front_speed_normalized": 0.4207276647028654,
+            "front_endpoint_thrust_N": 0.8850588392316336,
+            "front_last_substep_mean_thrust_N": 0.9040161192191833
+          },
+          {
+            "time_s": 0.1,
+            "front_speed_normalized": 0.28120116994196753,
+            "front_endpoint_thrust_N": 0.39537048988365653,
+            "front_last_substep_mean_thrust_N": 0.4000168872847814
+          }
+        ]
+      },
+      "asymmetric_rise": {
+        "initial": {
+          "scenario_id": "asymmetric_rise",
+          "release_time_s": 0.0,
+          "position_world_m": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "orientation_body_to_world_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "velocity_world_m_s": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "angular_velocity_body_rad_s": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "specific_force_body_m_s2": [
+            0.0,
+            0.0,
+            7.529913793103449
+          ],
+          "rotor_speed_normalized": [
+            0.2,
+            0.7543076295517632,
+            0.7543076295517632,
+            0.7543076295517632
+          ],
+          "last_sent_motor_command": [
+            0.7543076295517632,
+            0.7543076295517632,
+            0.7543076295517632,
+            0.7543076295517632
+          ],
+          "last_applied_motor_command": [
+            0.7543076295517632,
+            0.7543076295517632,
+            0.7543076295517632,
+            0.7543076295517632
+          ],
+          "command_queue_oldest_first": [],
+          "actuator_parameters": {
+            "rise_time_s": 0.07,
+            "fall_time_s": 0.03,
+            "max_thrust_per_rotor_N": [
+              5.0,
+              5.0,
+              5.0,
+              5.0
+            ],
+            "delay_ticks": 0
+          }
+        },
+        "constant_command": [
+          0.8,
+          0.7543076295517632,
+          0.7543076295517632,
+          0.7543076295517632
+        ],
+        "readings": [
+          {
+            "time_s": 0.01,
+            "front_speed_normalized": 0.2798732601498909,
+            "front_endpoint_thrust_N": 0.39164520873464254,
+            "front_last_substep_mean_thrust_N": 0.37102614375247644
+          },
+          {
+            "time_s": 0.05,
+            "front_speed_normalized": 0.5062750042658282,
+            "front_endpoint_thrust_N": 1.2815718997218217,
+            "front_last_substep_mean_thrust_N": 1.2602443944753863
+          },
+          {
+            "time_s": 0.1,
+            "front_speed_normalized": 0.6562093781349346,
+            "front_endpoint_thrust_N": 2.153053739761188,
+            "front_last_substep_mean_thrust_N": 2.139473645792866
+          }
+        ]
+      },
+      "asymmetric_fall": {
+        "initial": {
+          "scenario_id": "asymmetric_fall",
+          "release_time_s": 0.0,
+          "position_world_m": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "orientation_body_to_world_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "velocity_world_m_s": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "angular_velocity_body_rad_s": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "specific_force_body_m_s2": [
+            0.0,
+            0.0,
+            10.116120689655173
+          ],
+          "rotor_speed_normalized": [
+            0.8,
+            0.7543076295517632,
+            0.7543076295517632,
+            0.7543076295517632
+          ],
+          "last_sent_motor_command": [
+            0.7543076295517632,
+            0.7543076295517632,
+            0.7543076295517632,
+            0.7543076295517632
+          ],
+          "last_applied_motor_command": [
+            0.7543076295517632,
+            0.7543076295517632,
+            0.7543076295517632,
+            0.7543076295517632
+          ],
+          "command_queue_oldest_first": [],
+          "actuator_parameters": {
+            "rise_time_s": 0.07,
+            "fall_time_s": 0.03,
+            "max_thrust_per_rotor_N": [
+              5.0,
+              5.0,
+              5.0,
+              5.0
+            ],
+            "delay_ticks": 0
+          }
+        },
+        "constant_command": [
+          0.2,
+          0.7543076295517632,
+          0.7543076295517632,
+          0.7543076295517632
+        ],
+        "readings": [
+          {
+            "time_s": 0.01,
+            "front_speed_normalized": 0.6299187863442737,
+            "front_endpoint_thrust_N": 1.9839883869472135,
+            "front_last_substep_mean_thrust_N": 2.0777393566809077
+          },
+          {
+            "time_s": 0.05,
+            "front_speed_normalized": 0.3133253617025373,
+            "front_endpoint_thrust_N": 0.4908639114301291,
+            "front_last_substep_mean_thrust_N": 0.5030673163477215
+          },
+          {
+            "time_s": 0.1,
+            "front_speed_normalized": 0.2214043960083515,
+            "front_endpoint_thrust_N": 0.24509953285911465,
+            "front_last_substep_mean_thrust_N": 0.24671847429102137
+          }
+        ]
+      }
+    },
+    "delay": {
+      "initial": {
+        "scenario_id": "one_tick_delay",
+        "release_time_s": 0.0,
+        "position_world_m": [
+          0.0,
+          0.0,
+          0.75
+        ],
+        "orientation_body_to_world_wxyz": [
+          0.992197667229329,
+          0.12467473338522769,
+          0.0,
+          0.0
+        ],
+        "velocity_world_m_s": [
+          0.1,
+          0.0,
+          -0.2
+        ],
+        "angular_velocity_body_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "specific_force_body_m_s2": [
+          0.0,
+          0.0,
+          9.81
+        ],
+        "rotor_speed_normalized": [
+          0.7543076295517632,
+          0.7543076295517632,
+          0.7543076295517632,
+          0.7543076295517632
+        ],
+        "last_sent_motor_command": [
+          0.7543076295517632,
+          0.7543076295517632,
+          0.7543076295517632,
+          0.7543076295517632
+        ],
+        "last_applied_motor_command": [
+          0.7543076295517632,
+          0.7543076295517632,
+          0.7543076295517632,
+          0.7543076295517632
+        ],
+        "command_queue_oldest_first": [
+          [
+            0.7543076295517632,
+            0.7543076295517632,
+            0.7543076295517632,
+            0.7543076295517632
+          ]
+        ],
+        "actuator_parameters": {
+          "rise_time_s": 0.0,
+          "fall_time_s": 0.0,
+          "max_thrust_per_rotor_N": [
+            5.0,
+            5.0,
+            5.0,
+            5.0
+          ],
+          "delay_ticks": 1
+        }
+      },
+      "sent_commands": [
+        [
+          0.4,
+          0.5,
+          0.6,
+          0.7
+        ],
+        [
+          0.8,
+          0.8,
+          0.8,
+          0.8
+        ]
+      ],
+      "first_tick": {
+        "time_s": 0.01,
+        "position_world_m": [
+          0.001,
+          -0.00014562197041721218,
+          0.7479817018514189
+        ],
+        "orientation_body_to_world_wxyz": [
+          0.992197667229329,
+          0.12467473338522769,
+          0.0,
+          0.0
+        ],
+        "velocity_world_m_s": [
+          0.1,
+          -0.024270328402868697,
+          -0.20304969143018572
+        ],
+        "angular_velocity_body_rad_s": [
+          -7.168745935867101e-20,
+          3.6553449332912637e-19,
+          -7.338921872883602e-20
+        ],
+        "specific_force_body_m_s2": [
+          0.0,
+          1.5443011422874965e-15,
+          9.810000000000004
+        ],
+        "rotor_speed_normalized": [
+          0.7543076295517632,
+          0.7543076295517632,
+          0.7543076295517632,
+          0.7543076295517632
+        ],
+        "last_sent_motor_command": [
+          0.4,
+          0.5,
+          0.6,
+          0.7
+        ],
+        "last_applied_motor_command": [
+          0.7543076295517632,
+          0.7543076295517632,
+          0.7543076295517632,
+          0.7543076295517632
+        ],
+        "command_queue_oldest_first": [
+          [
+            0.4,
+            0.5,
+            0.6,
+            0.7
+          ]
+        ],
+        "last_substep_mean_thrust_N": [
+          2.8449,
+          2.8449,
+          2.8449,
+          2.8449
+        ],
+        "min_airframe_clearance_m": 0.6319088751548676,
+        "physical_status": "running"
+      },
+      "second_tick": {
+        "time_s": 0.020000000000000004,
+        "position_world_m": [
+          0.001999961771744156,
+          -0.0004689064569823156,
+          0.7456783465273881
+        ],
+        "orientation_body_to_world_wxyz": [
+          0.9922462092390429,
+          0.12428723547681655,
+          -0.0003698999099217605,
+          -8.076098623425573e-05
+        ],
+        "velocity_world_m_s": [
+          0.09998907769671435,
+          -0.03769596148039494,
+          -0.24852492911740798
+        ],
+        "angular_velocity_body_rad_s": [
+          -0.1301768856415696,
+          -0.12569275270833263,
+          -0.011341492981609027
+        ],
+        "specific_force_body_m_s2": [
+          0.003003734829541535,
+          -0.0031106710059575805,
+          5.431032573494409
+        ],
+        "rotor_speed_normalized": [
+          0.4,
+          0.5,
+          0.6,
+          0.7
+        ],
+        "last_sent_motor_command": [
+          0.8,
+          0.8,
+          0.8,
+          0.8
+        ],
+        "last_applied_motor_command": [
+          0.4,
+          0.5,
+          0.6,
+          0.7
+        ],
+        "command_queue_oldest_first": [
+          [
+            0.8,
+            0.8,
+            0.8,
+            0.8
+          ]
+        ],
+        "last_substep_mean_thrust_N": [
+          0.8000000000000002,
+          1.25,
+          1.7999999999999998,
+          2.4499999999999997
+        ],
+        "min_airframe_clearance_m": 0.6299289443349856,
+        "physical_status": "running"
+      },
+      "branch_release": {
+        "scenario_id": "one_tick_delay_midflight_release",
+        "release_time_s": 0.01,
+        "position_world_m": [
+          0.001,
+          -0.00014562197041721218,
+          0.7479817018514189
+        ],
+        "orientation_body_to_world_wxyz": [
+          0.992197667229329,
+          0.12467473338522769,
+          0.0,
+          0.0
+        ],
+        "velocity_world_m_s": [
+          0.1,
+          -0.024270328402868697,
+          -0.20304969143018572
+        ],
+        "angular_velocity_body_rad_s": [
+          -7.168745935867101e-20,
+          3.6553449332912637e-19,
+          -7.338921872883602e-20
+        ],
+        "specific_force_body_m_s2": [
+          0.0,
+          1.5443011422874965e-15,
+          9.810000000000004
+        ],
+        "rotor_speed_normalized": [
+          0.7543076295517632,
+          0.7543076295517632,
+          0.7543076295517632,
+          0.7543076295517632
+        ],
+        "last_sent_motor_command": [
+          0.4,
+          0.5,
+          0.6,
+          0.7
+        ],
+        "last_applied_motor_command": [
+          0.7543076295517632,
+          0.7543076295517632,
+          0.7543076295517632,
+          0.7543076295517632
+        ],
+        "command_queue_oldest_first": [
+          [
+            0.4,
+            0.5,
+            0.6,
+            0.7
+          ]
+        ],
+        "actuator_parameters": {
+          "rise_time_s": 0.0,
+          "fall_time_s": 0.0,
+          "max_thrust_per_rotor_N": [
+            5.0,
+            5.0,
+            5.0,
+            5.0
+          ],
+          "delay_ticks": 1
+        }
+      },
+      "branch_mjstate_integration": [
+        0.01,
+        0.001,
+        -0.00014562197041721218,
+        0.7479817018514189,
+        0.992197667229329,
+        0.12467473338522769,
+        0.0,
+        0.0,
+        0.1,
+        -0.024270328402868697,
+        -0.20304969143018572,
+        -7.168745935867101e-20,
+        3.6553449332912637e-19,
+        -7.338921872883602e-20,
+        2.4320572775633535e-37,
+        -2.4270328402868695,
+        -0.304969143018576,
+        -7.790662037907384e-41,
+        1.8573130848579187e-16,
+        -2.947903164431852e-17,
+        2.8449,
+        2.8449,
+        2.8449,
+        2.8449,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "branch_first_tick": {
+        "time_s": 0.010000000000000004,
+        "position_world_m": [
+          0.001999961771744156,
+          -0.0004689064569823156,
+          0.7456783465273881
+        ],
+        "orientation_body_to_world_wxyz": [
+          0.9922462092390429,
+          0.12428723547681655,
+          -0.0003698999099217605,
+          -8.076098623425573e-05
+        ],
+        "velocity_world_m_s": [
+          0.09998907769671435,
+          -0.03769596148039494,
+          -0.24852492911740798
+        ],
+        "angular_velocity_body_rad_s": [
+          -0.1301768856415696,
+          -0.12569275270833263,
+          -0.011341492981609027
+        ],
+        "specific_force_body_m_s2": [
+          0.003003734829541535,
+          -0.0031106710059575805,
+          5.431032573494409
+        ],
+        "rotor_speed_normalized": [
+          0.4,
+          0.5,
+          0.6,
+          0.7
+        ],
+        "last_sent_motor_command": [
+          0.8,
+          0.8,
+          0.8,
+          0.8
+        ],
+        "last_applied_motor_command": [
+          0.4,
+          0.5,
+          0.6,
+          0.7
+        ],
+        "command_queue_oldest_first": [
+          [
+            0.8,
+            0.8,
+            0.8,
+            0.8
+          ]
+        ],
+        "last_substep_mean_thrust_N": [
+          0.8000000000000002,
+          1.25,
+          1.7999999999999998,
+          2.4499999999999997
+        ],
+        "min_airframe_clearance_m": 0.6299289443349856,
+        "physical_status": "running"
+      }
+    },
+    "zero_lag_clipped_command": {
+      "time_s": 0.01,
+      "position_world_m": [
+        -2.1658162953837489e-07,
+        4.5571599953854146e-08,
+        0.9997863998376517
+      ],
+      "orientation_body_to_world_wxyz": [
+        0.9999981957516368,
+        -0.00039059479767971934,
+        -0.0018564173232214966,
+        -9.820334507225166e-05
+      ],
+      "velocity_world_m_s": [
+        -6.188026921696157e-05,
+        1.3021320123596928e-05,
+        -0.035600058381399055
+      ],
+      "angular_velocity_body_rad_s": [
+        -0.13021803506429303,
+        -0.6188018698815277,
+        -0.032752159203982
+      ],
+      "specific_force_body_m_s2": [
+        0.017017394457746207,
+        -0.003579235525155841,
+        6.249973168571938
+      ],
+      "rotor_speed_normalized": [
+        0.0,
+        0.3,
+        0.6,
+        1.0
+      ],
+      "last_sent_motor_command": [
+        0.0,
+        0.3,
+        0.6,
+        1.0
+      ],
+      "last_applied_motor_command": [
+        0.0,
+        0.3,
+        0.6,
+        1.0
+      ],
+      "command_queue_oldest_first": [],
+      "last_substep_mean_thrust_N": [
+        0.0,
+        0.44999999999999996,
+        1.7999999999999998,
+        5.0
+      ],
+      "min_airframe_clearance_m": 0.9590246660775038,
+      "physical_status": "running"
+    }
+  },
+  "contact": {
+    "poses": [
+      {
+        "initial": {
+          "scenario_id": "upright_clearance",
+          "release_time_s": 0.0,
+          "position_world_m": [
+            0.0,
+            0.0,
+            0.041
+          ],
+          "orientation_body_to_world_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "velocity_world_m_s": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "angular_velocity_body_rad_s": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "specific_force_body_m_s2": [
+            0.0,
+            0.0,
+            9.81
+          ],
+          "rotor_speed_normalized": [
+            0.7543076295517632,
+            0.7543076295517632,
+            0.7543076295517632,
+            0.7543076295517632
+          ],
+          "last_sent_motor_command": [
+            0.7543076295517632,
+            0.7543076295517632,
+            0.7543076295517632,
+            0.7543076295517632
+          ],
+          "last_applied_motor_command": [
+            0.7543076295517632,
+            0.7543076295517632,
+            0.7543076295517632,
+            0.7543076295517632
+          ],
+          "command_queue_oldest_first": [],
+          "actuator_parameters": {
+            "rise_time_s": 0.05,
+            "fall_time_s": 0.05,
+            "max_thrust_per_rotor_N": [
+              5.0,
+              5.0,
+              5.0,
+              5.0
+            ],
+            "delay_ticks": 0
+          }
+        },
+        "clearance_m": 0.0010000000000000009
+      },
+      {
+        "initial": {
+          "scenario_id": "rotor_hits_with_positive_center",
+          "release_time_s": 0.0,
+          "position_world_m": [
+            0.0,
+            0.0,
+            0.2
+          ],
+          "orientation_body_to_world_wxyz": [
+            0.9238795325112867,
+            0.3826834323650898,
+            0.0,
+            0.0
+          ],
+          "velocity_world_m_s": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "angular_velocity_body_rad_s": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "specific_force_body_m_s2": [
+            0.0,
+            0.0,
+            9.81
+          ],
+          "rotor_speed_normalized": [
+            0.7543076295517632,
+            0.7543076295517632,
+            0.7543076295517632,
+            0.7543076295517632
+          ],
+          "last_sent_motor_command": [
+            0.7543076295517632,
+            0.7543076295517632,
+            0.7543076295517632,
+            0.7543076295517632
+          ],
+          "last_applied_motor_command": [
+            0.7543076295517632,
+            0.7543076295517632,
+            0.7543076295517632,
+            0.7543076295517632
+          ],
+          "command_queue_oldest_first": [],
+          "actuator_parameters": {
+            "rise_time_s": 0.05,
+            "fall_time_s": 0.05,
+            "max_thrust_per_rotor_N": [
+              5.0,
+              5.0,
+              5.0,
+              5.0
+            ],
+            "delay_ticks": 0
+          }
+        },
+        "clearance_m": -0.11112698372208092
+      }
+    ],
+    "drop": {
+      "initial": {
+        "scenario_id": "fall_through_floor_between_control_boundaries",
+        "release_time_s": 0.0,
+        "position_world_m": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "orientation_body_to_world_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "velocity_world_m_s": [
+          0.0,
+          0.0,
+          -0.5
+        ],
+        "angular_velocity_body_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "specific_force_body_m_s2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotor_speed_normalized": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last_sent_motor_command": [
+          0.7543076295517632,
+          0.7543076295517632,
+          0.7543076295517632,
+          0.7543076295517632
+        ],
+        "last_applied_motor_command": [
+          0.7543076295517632,
+          0.7543076295517632,
+          0.7543076295517632,
+          0.7543076295517632
+        ],
+        "command_queue_oldest_first": [],
+        "actuator_parameters": {
+          "rise_time_s": 0.05,
+          "fall_time_s": 0.05,
+          "max_thrust_per_rotor_N": [
+            5.0,
+            5.0,
+            5.0,
+            5.0
+          ],
+          "delay_ticks": 0
+        }
+      },
+      "sent_command": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "analytic_contact_s": 0.07081088296079983,
+      "impacts": [
+        {
+          "physics_step_s": 0.002,
+          "impact": {
+            "time_s": 0.07200000000000005,
+            "position_world_m": [
+              0.0,
+              0.0,
+              0.03786616000000003
+            ],
+            "orientation_body_to_world_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_world_m_s": [
+              0.0,
+              0.0,
+              -1.206319999999999
+            ],
+            "angular_velocity_body_rad_s": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "specific_force_body_m_s2": [
+              0.0,
+              0.0,
+              2.3092638912203256e-14
+            ],
+            "rotor_speed_normalized": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "last_sent_motor_command": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "last_applied_motor_command": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "command_queue_oldest_first": [],
+            "last_substep_mean_thrust_N": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "min_airframe_clearance_m": -0.00213383999999997,
+            "physical_status": "floor_contact"
+          }
+        },
+        {
+          "physics_step_s": 0.001,
+          "impact": {
+            "time_s": 0.07100000000000005,
+            "position_world_m": [
+              0.0,
+              0.0,
+              0.03942564000000005
+            ],
+            "orientation_body_to_world_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_world_m_s": [
+              0.0,
+              0.0,
+              -1.1965100000000013
+            ],
+            "angular_velocity_body_rad_s": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "specific_force_body_m_s2": [
+              0.0,
+              0.0,
+              -8.704148513061227e-14
+            ],
+            "rotor_speed_normalized": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "last_sent_motor_command": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "last_applied_motor_command": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "command_queue_oldest_first": [],
+            "last_substep_mean_thrust_N": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "min_airframe_clearance_m": -0.0005743599999999474,
+            "physical_status": "floor_contact"
+          }
+        },
+        {
+          "physics_step_s": 0.0005,
+          "impact": {
+            "time_s": 0.07100000000000005,
+            "position_world_m": [
+              0.0,
+              0.0,
+              0.03959976749999981
+            ],
+            "orientation_body_to_world_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_world_m_s": [
+              0.0,
+              0.0,
+              -1.1965100000000024
+            ],
+            "angular_velocity_body_rad_s": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "specific_force_body_m_s2": [
+              0.0,
+              0.0,
+              1.3500311979441904e-13
+            ],
+            "rotor_speed_normalized": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "last_sent_motor_command": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "last_applied_motor_command": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "command_queue_oldest_first": [],
+            "last_substep_mean_thrust_N": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "min_airframe_clearance_m": -0.00040023250000018745,
+            "physical_status": "floor_contact"
+          }
+        }
+      ]
+    }
+  },
+  "convergence_and_replay": {
+    "initial": {
+      "scenario_id": "tilted_descent_with_roll_reversal",
+      "release_time_s": 0.0,
+      "position_world_m": [
+        0.0,
+        0.0,
+        0.75
+      ],
+      "orientation_body_to_world_wxyz": [
+        0.984807753012208,
+        0.17364817766693033,
+        0.0,
+        0.0
+      ],
+      "velocity_world_m_s": [
+        0.05,
+        -0.12,
+        -0.8
+      ],
+      "angular_velocity_body_rad_s": [
+        0.15,
+        0.0,
+        0.0
+      ],
+      "specific_force_body_m_s2": [
+        0.0,
+        0.0,
+        9.81
+      ],
+      "rotor_speed_normalized": [
+        0.7543076295517632,
+        0.7543076295517632,
+        0.7543076295517632,
+        0.7543076295517632
+      ],
+      "last_sent_motor_command": [
+        0.7543076295517632,
+        0.7543076295517632,
+        0.7543076295517632,
+        0.7543076295517632
+      ],
+      "last_applied_motor_command": [
+        0.7543076295517632,
+        0.7543076295517632,
+        0.7543076295517632,
+        0.7543076295517632
+      ],
+      "command_queue_oldest_first": [],
+      "actuator_parameters": {
+        "rise_time_s": 0.05,
+        "fall_time_s": 0.05,
+        "max_thrust_per_rotor_N": [
+          5.0,
+          5.0,
+          5.0,
+          5.0
+        ],
+        "delay_ticks": 0
+      }
+    },
+    "schedule_ticks_and_commands": [
+      [
+        6,
+        [
+          0.72,
+          0.9,
+          0.88,
+          0.88
+        ]
+      ],
+      [
+        6,
+        [
+          0.92,
+          0.75,
+          0.88,
+          0.88
+        ]
+      ],
+      [
+        18,
+        [
+          0.86,
+          0.86,
+          0.86,
+          0.86
+        ]
+      ]
+    ],
+    "baseline": {
+      "time_s": 0.3000000000000002,
+      "position_world_m": [
+        0.01507785818178269,
+        -0.19115722217658648,
+        0.5758765611482867
+      ],
+      "orientation_body_to_world_wxyz": [
+        0.9930021514800446,
+        0.11795841836126383,
+        0.0010403849443810667,
+        -0.005608590988752801
+      ],
+      "velocity_world_m_s": [
+        0.051061350747885634,
+        -1.0974690613137297,
+        -0.23314822401277785
+      ],
+      "angular_velocity_body_rad_s": [
+        0.06238016195313786,
+        0.003152017704392566,
+        -0.05753972074890835
+      ],
+      "specific_force_body_m_s2": [
+        -0.00024253980651495598,
+        0.004649881282974891,
+        12.738748151686362
+      ],
+      "rotor_speed_normalized": [
+        0.860078514048461,
+        0.8578677173077786,
+        0.860234914212107,
+        0.860234914212107
+      ],
+      "last_sent_motor_command": [
+        0.86,
+        0.86,
+        0.86,
+        0.86
+      ],
+      "last_applied_motor_command": [
+        0.86,
+        0.86,
+        0.86,
+        0.86
+      ],
+      "command_queue_oldest_first": [],
+      "last_substep_mean_thrust_N": [
+        3.6986889391957907,
+        3.6793143441095055,
+        3.7000614988966216,
+        3.7000614988966216
+      ],
+      "min_airframe_clearance_m": 0.465423574881238,
+      "physical_status": "running"
+    },
+    "refinements": [
+      {
+        "physics_step_s": 0.001,
+        "terminal_position_difference_m": 0.0005392051730706253,
+        "terminal_velocity_difference_m_s": 0.00027314789627024173,
+        "terminal_attitude_difference_deg": 0.0030029349249855205,
+        "min_clearance_difference_m": 0.00031384426493552553,
+        "final": {
+          "time_s": 0.3000000000000002,
+          "position_world_m": [
+            0.015077671529797073,
+            -0.19070630000823968,
+            0.5755809069889711
+          ],
+          "orientation_body_to_world_wxyz": [
+            0.9929996559939513,
+            0.1179801204772944,
+            0.0010389686582211893,
+            -0.005594185569404821
+          ],
+          "velocity_world_m_s": [
+            0.05106501035572526,
+            -1.0977322196139438,
+            -0.23322132729270226
+          ],
+          "angular_velocity_body_rad_s": [
+            0.06238029442391636,
+            0.0031503142004958478,
+            -0.05753946944795069
+          ],
+          "specific_force_body_m_s2": [
+            -0.00022224445737635686,
+            0.004248883882199877,
+            12.7387482864878
+          ],
+          "rotor_speed_normalized": [
+            0.8600785140484614,
+            0.8578677173077787,
+            0.8602349142121071,
+            0.8602349142121071
+          ],
+          "last_sent_motor_command": [
+            0.86,
+            0.86,
+            0.86,
+            0.86
+          ],
+          "last_applied_motor_command": [
+            0.86,
+            0.86,
+            0.86,
+            0.86
+          ],
+          "command_queue_oldest_first": [],
+          "last_substep_mean_thrust_N": [
+            3.6986820497126596,
+            3.679500957823174,
+            3.700040881722859,
+            3.700040881722859
+          ],
+          "min_airframe_clearance_m": 0.46510973061630245,
+          "physical_status": "running"
+        }
+      },
+      {
+        "physics_step_s": 0.0005,
+        "terminal_position_difference_m": 0.0008087218002909982,
+        "terminal_velocity_difference_m_s": 0.00040976298192232615,
+        "terminal_attitude_difference_deg": 0.004506038070645106,
+        "min_clearance_difference_m": 0.0004705976602670803,
+        "final": {
+          "time_s": 0.3000000000000002,
+          "position_world_m": [
+            0.01507757794891856,
+            -0.19048082181201145,
+            0.5754332628079579
+          ],
+          "orientation_body_to_world_wxyz": [
+            0.9929984059695032,
+            0.11799098854485789,
+            0.0010382614067899296,
+            -0.005586982860493406
+          ],
+          "velocity_world_m_s": [
+            0.05106684696084964,
+            -1.097863823637248,
+            -0.23325794274831263
+          ],
+          "angular_velocity_body_rad_s": [
+            0.062380360544106554,
+            0.0031494604073583395,
+            -0.057539343578446485
+          ],
+          "specific_force_body_m_s2": [
+            -0.00021210290283689938,
+            0.004049306982492506,
+            12.738748350257069
+          ],
+          "rotor_speed_normalized": [
+            0.860078514048461,
+            0.8578677173077787,
+            0.860234914212107,
+            0.860234914212107
+          ],
+          "last_sent_motor_command": [
+            0.86,
+            0.86,
+            0.86,
+            0.86
+          ],
+          "last_applied_motor_command": [
+            0.86,
+            0.86,
+            0.86,
+            0.86
+          ],
+          "command_queue_oldest_first": [],
+          "last_substep_mean_thrust_N": [
+            3.698678639335286,
+            3.679593336300369,
+            3.7000306759917807,
+            3.7000306759917807
+          ],
+          "min_airframe_clearance_m": 0.4649529772209709,
+          "physical_status": "running"
+        }
+      }
+    ],
+    "same_snapshot_replay_passed": true
+  }
+}

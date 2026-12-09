@@ -1,0 +1,259 @@
+{
+  "title": "FlyingPet 第 1 阶段模型、接口及验收规格",
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "scope": "甲组第 1 周。覆盖六自由度动力学、逐桨约束、恢复口径和共享接口。参考算例采用项目原机体几何，正式研究环境与场景批跑由分工协议承接。",
+  "approved_protocol": "simulation_protocol.json",
+  "source_geometry": {
+    "path": "flying_pet/envs/flying_pet_env.py",
+    "commit": "a3b8d56de721ca2d42f60ffccadbb7d0199de35b",
+    "body_name": "pet",
+    "floor_name": "floor",
+    "vehicle_geometries": [
+      "body",
+      "arm_x",
+      "arm_y",
+      "rotor_front",
+      "rotor_back",
+      "rotor_left",
+      "rotor_right"
+    ],
+    "mass_kg": 1.16,
+    "center_of_mass_body_m": [
+      0,
+      0,
+      0
+    ],
+    "inertia_body_diagonal_kg_m2": [
+      0.012099211574074075,
+      0.018099211574074073,
+      0.029117473148148155
+    ],
+    "inertia_conversion": "以模型 body_ipos 为机体系质心。由 body_iquat 构造 R_BI，J_B = R_BI @ diag(body_inertia) @ R_BI.T。转用其他机体时保留完整 J_B。"
+  },
+  "reference_frames": {
+    "world": "右手坐标系，世界 +z 向上。重力 g_W = (0,0,-9.81) m/s²。",
+    "body": "沿用 MuJoCo pet 的局部轴，+z 是推进方向。front 位于 +y，back 位于 -y，left 位于 -x，right 位于 +x。",
+    "pose": "位置 p_W 和线速度 v_W 在世界系。q_WB 为机体系到世界系的单位四元数，顺序 w,x,y,z。机身角速度 omega_B 在机体系。当前 free joint 的 qvel 前三维为世界线速度，后三维为机身角速度。",
+    "gravity_world_m_s2": [
+      0,
+      0,
+      -9.81
+    ]
+  },
+  "rigid_body_equations": {
+    "translation": "p_dot_W = v_W。m v_dot_W = m g_W + R_WB (0,0,T) + F_ext_W。",
+    "rotation": "J_B omega_dot_B = tau_motor_B + R_WB.T tau_ext_W - omega_B × (J_B omega_B)。q_dot_WB = 0.5 q_WB ⊗ (0,omega_B)。",
+    "disturbance": "外力 F_ext_W 和关于机体质心的外力矩 tau_ext_W 均为世界系。若以质心外作用点施力，tau_ext_W 加上 (R_WB r_B) × F_ext_W。外力通道独立于推进通道。",
+    "assumptions": "固定刚体参数。阶段一采用忽略额外气动、近地推力修正和旋翼陀螺项的基准。几何接地判据在接触物理解算前终止试验。"
+  },
+  "actuator": {
+    "order": [
+      "front",
+      "back",
+      "left",
+      "right"
+    ],
+    "rotor_centers_body_m": [
+      [
+        0,
+        0.35,
+        0
+      ],
+      [
+        0,
+        -0.35,
+        0
+      ],
+      [
+        -0.35,
+        0,
+        0
+      ],
+      [
+        0.35,
+        0,
+        0
+      ]
+    ],
+    "yaw_reaction_torque_sign": [
+      1,
+      1,
+      -1,
+      -1
+    ],
+    "yaw_moment_to_thrust_ratio_m": 0.015,
+    "nominal_per_rotor_max_thrust_N": [
+      5,
+      5,
+      5,
+      5
+    ],
+    "nominal_rise_s": 0.05,
+    "nominal_fall_s": 0.05,
+    "nominal_delay_ticks": 0,
+    "model": "s 是实际归一化转速，u 是目标归一化转速。两者范围 [0,1]。名义悬停初始化 s_i = sqrt(m g / sum(f_max))，额定点为 0.7543076295517632。",
+    "lag": "对常值已应用指令 u_d，按 u_d > s0 选择上升时间常数，否则选择下降时间常数。s1 = u_d + (s0-u_d) exp(-dt/tau)。tau=0 时 s1=u_d。",
+    "thrust": "瞬时 f_i = f_max_i s_i²。每个物理子步施加该段的精确平均推力。令 d=s0-u_d，phi(a)=-expm1(-a)/a，a=dt/tau。f_mean=f_max[u_d²+2u_d d phi(a)+d² phi(2a)]。tau=0 时 f_mean=f_max u_d²。端点推力与平均推进力分别记录。",
+    "wrench_order": [
+      "T_N",
+      "tau_x_Nm",
+      "tau_y_Nm",
+      "tau_z_Nm"
+    ],
+    "mixer": [
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        0.35,
+        -0.35,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0.35,
+        -0.35
+      ],
+      [
+        0.015,
+        0.015,
+        -0.015,
+        -0.015
+      ]
+    ],
+    "application": "各桨在对应机体局部坐标处施加 +z 推力及有符号反扭矩。也可等效在质心施加矩阵给出的合推力和合力矩。逐桨转速和推力上限确定实际可达力矩范围。",
+    "delay": "延迟 D 以完整控制周期计。控制周期开始时将本次合法指令追加到 FIFO 尾部，取队首作为本周期的应用指令。FIFO 在快照中的长度等于 D，最旧在前。D=0 立即使用，D=1 本周期使用上一周期指令。稳态初始化 FIFO 填悬停指令。"
+  },
+  "time": {
+    "physics_step_s": 0.002,
+    "refinement_steps_s": [
+      0.001,
+      0.0005
+    ],
+    "control_step_s": 0.01,
+    "action_timestamp": "u[k] 在第 k 个控制边界送入队列，作用到下一控制边界前。先对每个子步求转速更新和平均推进，再推进刚体状态。子步积分后刷新几何位姿以检测触地。",
+    "release": "恢复 t=0 是扰动结束的控制边界。当前外力立即置零，保持真实转速、已发送指令与延迟队列。用于辨识的释放前历史保留原时间次序。"
+  },
+  "action_interface": {
+    "shape": [
+      4
+    ],
+    "dtype": "float64 接受可转换的数值数组",
+    "clipping": "接收四个有限数值，先验证形状和有限性，再逐项裁剪到 [0,1]。非法输入报 ValueError，动力学、计时和队列均无副作用。",
+    "public_observation_fields": [
+      "time_s",
+      "position_world_m",
+      "orientation_body_to_world_wxyz",
+      "velocity_world_m_s",
+      "angular_velocity_body_rad_s",
+      "specific_force_body_m_s2",
+      "previous_sent_motor_command"
+    ],
+    "observation_convention": "机身比力是从最近一个完整控制区间的世界速度增量除以实际采样间隔后减去 g_W，再用区间末端 R_WB.T 转到机体系。它是因果区间平均信号，首次释放观测由前缀快照传入。静止悬停样例为 (0,0,9.81) m/s²。对照间共享同一信号及噪声设定。 time_s 为从释放边界起算的经过时间。",
+    "terminal_interface": "环境可以用 Gymnasium 的观测与终止接口。用于统计的状态值统一为 running、recovered、floor_contact、timeout、numerical_failure。恢复判据用物理真值，策略观测按信息权限提供。",
+    "nominal_wrench_to_command": "候选的名义请求顺序 T,tau_x,tau_y,tau_z。给定 A 和每桨 5 N，求解 min ||(A f - w_req) / w_scale||²，约束 0<=f_i<=5。返回 u_i=sqrt(f_i/5)。w_scale=(20 N,1.75 N·m,1.75 N·m,0.15 N·m)。候选生成只用名义参数。",
+    "candidate_order": [
+      "nominal",
+      "collective_plus",
+      "roll_plus",
+      "roll_minus",
+      "pitch_plus",
+      "pitch_minus",
+      "hold_previous_sent"
+    ],
+    "candidate_deltas": "增推为 0.15 m_nom g，横滚和俯仰各为 ±0.15 m_nom g l。保持项是上一条已下发指令，区别于排队后实际应用的指令。",
+    "rollout_contract": "规划时每个候选使用同样的 100 ms 时域，保持相同指令并输出逐子步平均推进响应。选中后实际施加一个 10 ms 控制周期。共享评分器由下阶段实现。"
+  },
+  "snapshot_contract": {
+    "portable_fields": [
+      "scenario_id",
+      "release_time_s",
+      "position_world_m",
+      "orientation_body_to_world_wxyz",
+      "velocity_world_m_s",
+      "angular_velocity_body_rad_s",
+      "specific_force_body_m_s2",
+      "rotor_speed_normalized",
+      "last_sent_motor_command",
+      "last_applied_motor_command",
+      "command_queue_oldest_first",
+      "actuator_parameters"
+    ],
+    "actuator_parameter_fields": [
+      "rise_time_s",
+      "fall_time_s",
+      "max_thrust_per_rotor_N",
+      "delay_ticks"
+    ],
+    "exact_replay_metadata": "完整重放需记录模型版本、物理步长、原生 MuJoCo 积分状态（mjSTATE_INTEGRATION）、真值推进部件状态、队列、扰动相位及随机数状态。可移植快照具备便于核对的物理量。标量一阶参数可在读取时扩成四桨向量。",
+    "information_access": "快照和日志可含真实 s、推进响应和模型参数。公共观测只暴露约定的测量量，真实转速或未来推进响应仅在明确的真值对照条件暴露。"
+  },
+  "contact_and_recovery": {
+    "contact": "h_min = min(z_center - h_support) - z_floor，涵盖机箱、两臂及四旋翼原始几何。初始及每个物理子步都检查。h_min<=0 记触地事件，保留原始符号净空与时刻。",
+    "shape_support": {
+      "box": "R 为几何局部到世界旋转，h_support = sum_i |R[2,i]| size_i。",
+      "capsule": "h_support = radius + half_length |axis_world_z|。",
+      "cylinder": "h_support = radius sqrt(1-axis_world_z²) + half_length |axis_world_z|。"
+    },
+    "event_precedence": "每物理子步先识别数值重置或不合法积分，再检查触地。完整控制边界才检查恢复保持和超时。刚好 8 秒确认保持的有效样本计成功。",
+    "numerical_failure": "新增 BADQPOS、BADQVEL、BADQACC、BADCTRL 或 INERTIA 警告、非有限状态，以及时间推进不等于一个物理步，都触发 numerical_failure。显式捕获 MuJoCo 自动重置。",
+    "target_position_world_m": [
+      0,
+      0,
+      1
+    ],
+    "horizon_s": 8,
+    "stable_window_s": 0.5,
+    "max_position_error_m": 0.25,
+    "max_speed_m_s": 0.25,
+    "max_tilt_deg": 12,
+    "max_body_rate_rad_s": 0.5,
+    "dwell_rule": "从释放到恢复确认全程无触地。倾角为 acos(R_WB[2,2])，偏航自由。释放边界满足判据可作为连续保持的起点。相邻合格边界之间累计时间，任一不满足清零。间隔 10 ms 时 0.5 s 覆盖 50 个区间和 51 个边界。报告开始进入时间和确认时间。"
+  },
+  "acceptance": {
+    "hover": {
+      "duration_s": 2,
+      "max_position_error_m": 0.01,
+      "max_speed_m_s": 0.02,
+      "max_tilt_deg": 0.5,
+      "max_body_rate_rad_s": 0.02
+    },
+    "rotor_step": {
+      "first_command_change_ratio": 0.6321205588285577,
+      "sample_times_s": [
+        0.01,
+        0.05,
+        0.1
+      ],
+      "normalized_speed_atol": 1e-06,
+      "direction": "对上升、下降和不对称时间常数各测一次。零滞后与一个控制周期的 FIFO 附加检查。",
+      "mixing_atol": 1e-09
+    },
+    "contact": {
+      "clearance_atol_m": 1e-09,
+      "drop_event_time_difference_s": 0.003
+    },
+    "convergence": {
+      "prescribed_schedule_duration_s": 0.3,
+      "max_terminal_position_difference_m": 0.005,
+      "max_terminal_velocity_difference_m_s": 0.02,
+      "max_terminal_attitude_difference_deg": 0.5,
+      "max_min_clearance_difference_m": 0.005
+    },
+    "replay": {
+      "same_snapshot_atol": 1e-12
+    },
+    "reference_entrypoint": "在项目根目录运行 python -m research.stage1_reference。用 --write-fixture 指定输出 JSON 的路径。"
+  },
+  "sources": [
+    "https://mujoco.readthedocs.io/en/stable/",
+    "https://mujoco.readthedocs.io/en/stable/programming/simulation.html",
+    "https://mujoco.readthedocs.io/en/latest/APIreference/APItypes.html"
+  ]
+}

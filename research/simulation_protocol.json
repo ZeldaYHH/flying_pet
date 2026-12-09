@@ -1,0 +1,433 @@
+{
+  "title": "FlyingPet 短时推进响应与扰动恢复仿真协议",
+  "status": "研究路线已确认，六自由度试验待执行",
+  "version_date": "2026-12-09",
+  "repository_commit": "a3b8d56de721ca2d42f60ffccadbb7d0199de35b",
+  "research_questions": [
+    "在同一恢复决策器内，真实转速能将触地率或最低离地净空改善多少？",
+    "已知当前转速时，精确的未来推进响应还能改善多少？",
+    "当信息具有可重复的决策价值时，结构化时序预测是否能在未见执行器条件下优于解析估计和同容量的时序策略？"
+  ],
+  "model": {
+    "plant": "MuJoCo 六自由度刚体，沿用 FlyingPet 原机体几何、质量及完整机身坐标惯量。实际惯量由模型主惯量及惯量坐标变换读取。",
+    "command": "四路归一化目标转速 [0,1]。转速状态经一阶指数更新，逐桨推力为上限推力乘归一化转速平方，在四个旋翼位置施加。",
+    "mass_kg": 1.16,
+    "nominal_total_max_thrust_N": 20,
+    "rotor_arm_length_m": 0.35,
+    "spin_direction": "按交替旋向计算反扭矩，保持绕 z 轴正负号单元验证。",
+    "nominal_yaw_moment_to_thrust_ratio_m": 0.015,
+    "physics_step_ms": 2,
+    "physics_step_checks_ms": [
+      1,
+      0.5
+    ],
+    "control_step_ms": 10,
+    "observation_history_ms": 200,
+    "measurements": "位置、速度、姿态、机身角速度、机身 IMU 以及已下发的电机指令。主对照同一时序、噪声和权限。转速和动态参数只在标明的参照条件开放。",
+    "minimum_clearance": "每个物理子步取机体、臂和旋翼几何到地面的最小有符号距离，首次小于或等于零记触地。",
+    "transfer_limitation": "数值范围是初始仿真设计，无法代表已经鉴定的实际电机。"
+  },
+  "actuators": {
+    "no_lag_check": {
+      "rise_and_fall_ms": 0,
+      "thrust_to_weight": 1.76,
+      "command_delay_ms": 0
+    },
+    "nominal": {
+      "rise_and_fall_ms": 50,
+      "total_max_thrust_N": 20,
+      "command_delay_ms": 0
+    },
+    "training_and_id": {
+      "rise_equals_fall_sample_ms": [
+        25,
+        55
+      ],
+      "thrust_to_weight": [
+        1.6,
+        1.9
+      ],
+      "command_delay_ms": 0
+    },
+    "primary_held_out_slow": {
+      "rise_equals_fall_sample_ms": [
+        60,
+        85
+      ],
+      "thrust_to_weight": [
+        1.6,
+        1.9
+      ],
+      "command_delay_ms": 0
+    },
+    "held_out_low_thrust": {
+      "rise_equals_fall_sample_ms": [
+        25,
+        55
+      ],
+      "thrust_to_weight": [
+        1.3,
+        1.5
+      ],
+      "command_delay_ms": 0
+    },
+    "held_out_asymmetric_response": {
+      "rise_ms": [
+        60,
+        85
+      ],
+      "fall_ms": [
+        25,
+        45
+      ],
+      "thrust_to_weight": [
+        1.6,
+        1.9
+      ],
+      "command_delay_ms": 0
+    },
+    "delay_sensitivity": "在同一不对称执行器配对场景上单独加 10 ms 指令队列滞后。分别报告，避免混同两个改变。"
+  },
+  "matched_state_screen": {
+    "scene_clearance_m": [
+      0.12,
+      0.22,
+      0.35,
+      0.55
+    ],
+    "descent_velocity_m_s": [
+      -0.8,
+      -1.2,
+      -1.8,
+      -2.4
+    ],
+    "roll_deg": [
+      20,
+      40,
+      60,
+      80
+    ],
+    "roll_rate_rad_s": [
+      -2,
+      2
+    ],
+    "base_observations": 128,
+    "hidden_state_pairs_per_observation": [
+      "四桨同时低转速与四桨同时高转速，各桨相对名义悬停转速减或加 0.18 的满转速比例。",
+      "滚转轴相对的一对旋翼转速增减 0.12 的满转速比例，两边交换增减方向。"
+    ],
+    "matched_pairs_per_lag": 256,
+    "motor_time_constants_ms": [
+      25,
+      50,
+      72
+    ],
+    "primary_first_action_hold_ms": 10,
+    "sensitivity_first_action_hold_ms": 100,
+    "candidate_actions_count": 7,
+    "other_state_components": "水平位置和速度、偏航与俯仰设为零。以目标最低净空反算质心高度。两边使用相同可观测当前状态。",
+    "interpretation": "编辑隐藏状态是模拟器内干预。另用动力学一致的飞行前史验证能否从历史重建隐藏信息。匹配公差为位置 0.01 m、速度 0.03 m/s、姿态角差 0.5 度、角速度向量差 0.05 rad/s。只相对于给定动作、保持时间及共享后续控制器讨论是否存在共同成功首动作。"
+  },
+  "pulse_scenarios": {
+    "force_profile": "从悬停共同前缀施加 120 ms 半正弦脉冲。根据目标冲量设定幅值，控制端不获得真实幅值。脉冲结束统一切入恢复，之后外力置零。所有控制器从同一释放快照起步。",
+    "families": [
+      {
+        "label": "质心力",
+        "applied_to": "质心",
+        "screening_range": "水平冲量等效速度变化幅值 0.5–2.0 m/s。竖直分量采用预设上下方向配比。"
+      },
+      {
+        "label": "纯力矩",
+        "applied_to": "以脉冲起始机体系的横滚或俯仰轴为力矩方向",
+        "screening_range": "角冲量等效角速度变化幅值 1–4 rad/s。"
+      },
+      {
+        "label": "偏心力",
+        "applied_to": "距质心 0.08–0.20 m 的机身固连点",
+        "screening_range": "水平冲量等效速度变化幅值 0.5–2.0 m/s，轨迹同时带线动量与角动量变化。"
+      }
+    ],
+    "clearance_bins_m": [
+      [
+        0.08,
+        0.18
+      ],
+      [
+        0.18,
+        0.3
+      ],
+      [
+        0.3,
+        0.45
+      ],
+      [
+        0.45,
+        0.65
+      ]
+    ],
+    "minimum_clearance_group": "0.08–0.30 m 预设低净空层。",
+    "stratification": "按共同前缀的物理释放结果分层。只排除释放前已接触地面或数值无效的样本。报告入选率，不依据恢复控制器表现筛样本。",
+    "suites": [
+      {
+        "name": "开发名义执行器",
+        "case_count": 240,
+        "per_family_and_clearance_bin": 20,
+        "seed": 2026121001,
+        "usage": "可校准脉冲、评分函数和估计器"
+      },
+      {
+        "name": "信息价值诊断慢执行器",
+        "case_count": 240,
+        "per_family_and_clearance_bin": 20,
+        "seed": 2026121002,
+        "usage": "观察信息价值，独立于最终盲测"
+      },
+      {
+        "name": "同分布盲测",
+        "case_count": 240,
+        "per_family_and_clearance_bin": 20,
+        "seed": 2026122001
+      },
+      {
+        "name": "慢执行器主盲测",
+        "case_count": 768,
+        "per_family_and_clearance_bin": 64,
+        "seed": 2026122002
+      },
+      {
+        "name": "低推重比盲测",
+        "case_count": 384,
+        "per_family_and_clearance_bin": 32,
+        "seed": 2026122003
+      },
+      {
+        "name": "升降速不对称盲测",
+        "case_count": 384,
+        "per_family_and_clearance_bin": 32,
+        "seed": 2026122004
+      },
+      {
+        "name": "独立仿真对照",
+        "case_count": 192,
+        "per_family_and_clearance_bin": 16,
+        "seed": 2026122005
+      }
+    ]
+  },
+  "shared_action_selection": {
+    "candidates": "名义几何控制申请的四电机指令、增加总推力的候选、横滚力矩正负修正各一、俯仰力矩正负修正各一、保持上一个实际下发的四电机指令。",
+    "lift_increment_nominal_weight_fraction": 0.15,
+    "torque_increment_nominal_weight_times_arm_fraction": 0.15,
+    "common_allocation": "用名义矩阵和名义推力上限做有界分配，候选生成时不读取每个测试样本的真实推力和电机参数。",
+    "preview_ms": 100,
+    "preview_sensitivity_ms": [
+      50,
+      200
+    ],
+    "action_execution_ms": 10,
+    "preview_execution_rule": "候选在内部预测中持续到时域末端。实际只施加首个周期并滚动求解。",
+    "ranking": "同一底盘预测器基于逐电机响应计算最低净空、修正姿态和横向偏差。优先在预测未触地的候选中最小化统一目标；都预测触地时优先最大化预测最低净空。稳定平局顺序在开发集冻结。",
+    "common_scoring_initial": {
+      "position_scale_m": 1,
+      "speed_scale_m_s": 1,
+      "tilt_scale_deg": 30,
+      "rate_scale_rad_s": 2,
+      "clearance_reference_m": 0.1,
+      "clearance_penalty_weight": 2,
+      "normalized_command_change_penalty_weight": 0.02,
+      "objective": "位置、速度、倾角、机身角速度各按其尺度归一后平方求和。增加净空不足惩罚及机动变化惩罚。"
+    }
+  },
+  "motor_information_comparison": [
+    {
+      "name": "名义滤波基线",
+      "rotor_now": "从指令历史按已标定的一阶模型估计",
+      "future_response": "名义电机模型"
+    },
+    {
+      "name": "解析观察器",
+      "rotor_now": "同观测和历史估计当前转速",
+      "future_response": "同历史估计电机参数与延迟"
+    },
+    {
+      "name": "真实转速参照",
+      "rotor_now": "模拟器真实当前转速",
+      "future_response": "搭配解析观察器同模型。估计参数从该控制器自身历史按同算法更新，单状态重评时固定其值"
+    },
+    {
+      "name": "真实电机模型参照",
+      "rotor_now": "解析观察器估计当前转速",
+      "future_response": "模拟器真实电机参数及队列，评估二者交互。不得泄漏未来外力"
+    },
+    {
+      "name": "真实短时响应参照",
+      "rotor_now": "模拟器真实当前转速",
+      "future_response": "复制全内部状态，对每个候选输出真实离散推进响应，统一机体预测和评分"
+    }
+  ],
+  "learning": {
+    "prerequisite": "同一决策器内的真实响应参照在开发/诊断集显示可重复的恢复率或低净空收益，随后再投入神经网络正式训练。",
+    "calibration_training": "从共同采集策略得到约 1000 条不同恢复轨迹，在训练集固定抽取 20000 个锚点。每个锚点复制完整仿真状态，为七个候选生成 100 ms 的推进响应和最低净空标签。所有网络共用源轨迹、训练/验证切分及分支索引。",
+    "simple_baselines": [
+      "单帧 MLP",
+      "等历史长度的拼接 MLP",
+      "解析观察器和几何控制"
+    ],
+    "primary_learned_methods": [
+      "普通 GRU，学习相同候选动作的得分或排序",
+      "同容量 GRU 与标量最低净空预测监督",
+      "同容量 GRU 直接预测各候选推进响应",
+      "共享有界电机方程解码的结构化 GRU，逐候选预测推进响应"
+    ],
+    "size": "各关键分组的可训练参数量相差控制在约 10% 内，报告实际值。",
+    "fair_comparison": "主对照使用相同可观测历史、容量级别、数据和共同动作候选。分支标签和教师来自同一快照重放，真实转速只用作训练标签或明确的真值参照。以整个 episode 和 plant id 分割。",
+    "development_training_seeds": [
+      3101,
+      3102,
+      3103
+    ],
+    "final_training_seeds": [
+      4101,
+      4102,
+      4103,
+      4104,
+      4105,
+      4106,
+      4107,
+      4108,
+      4109,
+      4110
+    ],
+    "final_primary_learning_rollouts": 30720,
+    "optional": "固定初始模仿及预测训练后，对两条主策略做同预算 PPO 消融。仅在主问题确定后展开。"
+  },
+  "engineering_and_analysis": {
+    "hover_target_m": [
+      0,
+      0,
+      1
+    ],
+    "decision_clock": "实际外力释放 t0。统一从前缀快照恢复，计时到完整保持条件满足。",
+    "endpoint": {
+      "horizon_s": 8,
+      "stable_window_s": 0.5,
+      "position_error_m": 0.25,
+      "linear_speed_m_s": 0.25,
+      "tilt_deg": 12,
+      "angular_speed_rad_s": 0.5,
+      "contact_free": true
+    },
+    "secondary": [
+      "各场景最小净空，触地按零净空计入并保留原始接触穿透；失败不从用于总体比较的样本中剔除。",
+      "恢复累计发生比例及截尾恢复时间。失败时间按 8 秒记其截尾值。",
+      "推进举力、各轴力矩和各电机的预测误差以及候选排序和近地错误放行率。",
+      "饱和时间与推理 p99 延迟，记录数值重置和失稳，按预设步长复查。",
+      "固定假设模型的转速与电机参数替换，加上真实预测替换、响应信号交换和无滞后对照。"
+    ],
+    "statistics": "对共享场景作配对。模型比较同时重采样训练种子和场景层内的案例。报告 95% 区间、每种子结果以及各净空和扰动类别的效应。",
+    "primary_comparison": "慢执行器主盲测，结构化 GRU 相对普通 GRU 的无触地恢复率差。",
+    "diagnosis_effect_sizing": {
+      "suggested_mean_success_rate_difference_pp": 3,
+      "suggested_median_clearance_mm": 20,
+      "rule": "至少一种收益在重复独立诊断样本及步长复核中稳定，并清楚标明适用范围。门槛用开发数据核定并冻结；区间过宽视为未定。"
+    },
+    "confirmatory_effect_sizing": {
+      "suggested_mean_success_rate_difference_pp": 5,
+      "rule": "主比较区间下界大于零。标量裕度基线和解析观察器也必须报告，卡在相近性能时才考虑预先定义的净空或效率主张。"
+    },
+    "provenance": "记录仓库提交、依赖版本、平台参数和场景种子。保存释放前缀、快照、真实外力、指令、转速、每桨推力，机体轨迹、终止原因和冻结的主协议。"
+  },
+  "staged_experiments": [
+    {
+      "step": 1,
+      "name": "校验真实可施加的逐电机力矩",
+      "report": "悬停、饱和和单桨阶跃，检查上升和下降响应、坐标轴方向、地面判据以及步长收敛。原 72 个场景作为代码回归。"
+    },
+    {
+      "step": 2,
+      "name": "复核相同观测下的动作差异",
+      "report": "六自由度配对网格、10 ms 与 100 ms 保持对照、无迟滞负对照和物理前史可辨识检查。"
+    },
+    {
+      "step": 3,
+      "name": "量化反馈和未来响应的信息价值",
+      "report": "开发及慢电机诊断集，五种解析和真值条件的 100 Hz 全闭环，给出净空与恢复率。"
+    },
+    {
+      "step": 4,
+      "name": "离线预测与等预算学习对照",
+      "report": "在固定分支标签上比较 GRU、标量裕度、无物理响应预测以及共享物理解码。分别检验短时推进响应和动作排序。"
+    },
+    {
+      "step": 5,
+      "name": "固定测试集的分布外闭环仿真",
+      "report": "10 个训练种子对 768 个主场景，保留低推力、升降不对称、指令延迟的单因素指标。"
+    },
+    {
+      "step": 6,
+      "name": "机制干预、独立仿真和鲁棒性",
+      "report": "真值响应替换及配对响应交换，RotorPy 或独立积分器的 192 场景，额外测试有限气动效应、噪声和时延。"
+    }
+  ],
+  "schedule_weeks": [
+    "1–2 校验模型，复核动作可辨识性和信息价值",
+    "3–4 建立训练目标和最小闭环，冻结正式测试",
+    "5–7 培训多种子策略、跑盲测与独立仿真",
+    "8 整理复现脚本和论文结果"
+  ],
+  "literature": [
+    {
+      "work": "Motor delay system identification",
+      "url": "https://arxiv.org/html/2404.07837v2"
+    },
+    {
+      "work": "RAYA",
+      "url": "https://arxiv.org/html/2609.21690v1"
+    },
+    {
+      "work": "RotorPy",
+      "url": "https://github.com/spencerfolk/rotorpy"
+    },
+    {
+      "work": "AdaptiveQuadBench",
+      "url": "https://arxiv.org/html/2510.03471v1"
+    },
+    {
+      "work": "Crazyflie real-flight system identification dataset",
+      "url": "https://arxiv.org/html/2512.14450v1"
+    }
+  ],
+  "target_journal": "Robotics and Autonomous Systems。以证实短时推进响应的闭环价值与强学习对照为前提。",
+  "calibration_checks": {
+    "hover_check": "从稳态转速和目标状态开始，校验 2 s 悬停位置偏移不超过 0.01 m。",
+    "motor_step_check": "从静态一致的上升和下降阶跃重放，核对一阶模型转速在一倍时间常数达到总变化量约 63.2%，另核对平方推力曲线。",
+    "separation_check": "电机无滞后、相同损耗参数且相同机身观测情况下验证七个候选的推进响应和信息对照动作一致。",
+    "floor_check": "在多个倾角核对最低几何点和触地时刻，步长减半时记录结论变化。",
+    "decision_coverage_check": "诊断集每类扰动和净空档保留 8 个预定案例，共 96 个。额外用带转速约束的多步 NMPC 复核名义与真值条件，检查七候选选择器的天花板、地板或时域偏差。"
+  },
+  "measurement_sensitivity": {
+    "primary": "相同的机身观测与确定性预处理，主试验单独隔离电机动态差异。",
+    "common_noise_std_starting_points": {
+      "position_m": 0.01,
+      "velocity_m_s": 0.03,
+      "attitude_deg": 0.5,
+      "angular_rate_rad_s": 0.03,
+      "specific_acceleration_m_s2": 0.1
+    },
+    "sensor_delay_sensitivity_ms": [
+      0,
+      10,
+      20
+    ],
+    "thrust_feedback_comparison": "真实转速参照视为理想参考。单独评估转速反馈延迟及噪声，不与电机止转或地面几何同时改变。",
+    "near_ground_aero": "独立仿真使用与主模型不同的气动模型并报告条件。同时在较低净空层对近地气动做单项敏感性测试。"
+  },
+  "decision_table": [
+    "真实转速增益显著、真实响应额外增益很小：重点讨论转速反馈缺失的适用工况，先与传感器和物理滤波方案比较。",
+    "真实短时推进响应有独立增益：重点训练和检验响应预测网络。",
+    "真值条件也无有意义的改善：验证候选覆盖和估计区间后，当前仿真条件下缺少继续扩大学习方案的依据。",
+    "收益仅由预测准确度支持：结论定位在辨识，恢复控制效果仍需闭环证据。"
+  ],
+  "adopted_date": "2026-12-09",
+  "team_plan": "team_plan.json"
+}
