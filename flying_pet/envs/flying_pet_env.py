@@ -34,7 +34,6 @@ MODEL_XML = """
 
     <body name="pet" pos="0 0 1">
       <freejoint/>
-      <site name="control" size="0.01" rgba="0 0 0 0"/>
       <geom name="body" type="box" size="0.18 0.12 0.04" mass="1.0"
             rgba="0.2 0.45 0.95 1"/>
       <geom name="arm_x" type="capsule" fromto="-0.35 0 0 0.35 0 0" size="0.015"
@@ -51,12 +50,6 @@ MODEL_XML = """
             mass="0.02" rgba="0.9 0.45 0.2 1"/>
     </body>
   </worldbody>
-  <actuator>
-    <motor name="thrust" site="control" gear="0 0 1 0 0 0" ctrlrange="0 20"/>
-    <motor name="roll" site="control" gear="0 0 0 1 0 0" ctrlrange="-2 2"/>
-    <motor name="pitch" site="control" gear="0 0 0 0 1 0" ctrlrange="-2 2"/>
-    <motor name="yaw" site="control" gear="0 0 0 0 0 1" ctrlrange="-1 1"/>
-  </actuator>
 </mujoco>
 """
 
@@ -90,8 +83,8 @@ class FlyingPetEnv(gym.Env):
         self.body_id = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, "pet")
 
         self.action_space = spaces.Box(
-            low=self.model.actuator_ctrlrange[:, 0].astype(np.float32),
-            high=self.model.actuator_ctrlrange[:, 1].astype(np.float32),
+            low=np.array([0.0, -2.0, -2.0, -1.0], dtype=np.float32),
+            high=np.array([20.0, 2.0, 2.0, 1.0], dtype=np.float32),
             dtype=np.float32,
         )
         obs_limit = np.inf * np.ones(13, dtype=np.float32)
@@ -120,11 +113,28 @@ class FlyingPetEnv(gym.Env):
 
     def step(self, action):
         action = np.asarray(action, dtype=np.float32)
-        self.data.ctrl[:] = np.clip(
-            action, self.action_space.low, self.action_space.high
+        action = np.clip(action, self.action_space.low, self.action_space.high)
+        total_thrust, roll_torque, pitch_torque, yaw_torque = action
+
+        # In passive-viewer mode, sync() writes the current mouse perturbation
+        # into xfrc_applied after the preceding physics step. Preserve it before
+        # replacing the policy force so both affect the next mj_step().
+        mouse_perturbation = np.zeros(6)
+        if self.render_mode == "human" and self.viewer is not None:
+            mouse_perturbation = self.data.xfrc_applied[self.body_id].copy()
+
+        self.data.xfrc_applied[:] = 0.0
+        force_world = self._body_vector_to_world(np.array([0.0, 0.0, total_thrust]))
+        torque_world = self._body_vector_to_world(
+            np.array([roll_torque, pitch_torque, yaw_torque])
         )
-        # Site actuators follow the body at every physics substep. External
-        # wrenches, including mouse input, have their own channel.
+        self.data.xfrc_applied[self.body_id, :3] = (
+            force_world + mouse_perturbation[:3]
+        )
+        self.data.xfrc_applied[self.body_id, 3:] = (
+            torque_world + mouse_perturbation[3:]
+        )
+
         mujoco.mj_step(self.model, self.data, self.frame_skip)
         self.step_count += 1
 
@@ -174,7 +184,8 @@ class FlyingPetEnv(gym.Env):
                 self.viewer.cam.azimuth = 135.0
                 self.viewer.cam.elevation = -25.0
                 self._last_render_time = time.monotonic()
-            # Clear the last mouse force so releasing the drag removes it.
+            # Remove the just-applied policy force before sync() writes the
+            # viewer's mouse perturbation for the following physics step.
             self.data.xfrc_applied[:] = 0.0
             self.viewer.sync()
             # Keep playback close to real time instead of racing through an episode.
